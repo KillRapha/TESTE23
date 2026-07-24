@@ -1,0 +1,76 @@
+{
+  "code": "110",
+  "name": "Estoque e custo - múltiplos espaços",
+  "description": "Exemplo em que as colunas são separadas por dois ou mais espaços e a descrição pode conter espaços simples.",
+  "parser_type": "multi_space",
+  "delimiter": null,
+  "parser_options": {"min_spaces": 2},
+  "output_delimiter": ";",
+  "output_encoding": "utf-8-sig",
+  "include_header": true,
+  "skip_top_lines": 1,
+  "skip_bottom_lines": 0,
+  "ignore_blank_lines": true,
+  "protect_csv_formula": true,
+  "deduplicate_by": ["SKU"],
+  "active": true,
+  "fields": [
+    {
+      "output_name": "SKU",
+      "order_index": 0,
+      "source_type": "index",
+      "source_index": 0,
+      "data_type": "text",
+      "required": true,
+      "max_length": 30,
+      "transformations": ["strip", "upper"],
+      "validation_rules": {}
+    },
+    {
+      "output_name": "DESCRICAO",
+      "order_index": 1,
+      "source_type": "index",
+      "source_index": 1,
+      "data_type": "text",
+      "required": true,
+      "max_length": 120,
+      "transformations": ["strip", "collapse_spaces", "upper"],
+      "validation_rules": {"min_length": 3}
+    },
+    {
+      "output_name": "QUANTIDADE",
+      "order_index": 2,
+      "source_type": "index",
+      "source_index": 2,
+      "data_type": "integer",
+      "required": true,
+      "transformations": ["strip"],
+      "validation_rules": {}
+    },
+    {
+      "output_name": "CUSTO",
+      "order_index": 3,
+      "source_type": "index",
+      "source_index": 3,
+      "data_type": "decimal",
+      "required": true,
+      "decimal_separator": ",",
+      "thousands_separator": ".",
+      "decimal_scale": 2,
+      "transformations": ["strip"],
+      "validation_rules": {}
+    },
+    {
+      "output_name": "CATEGORIA",
+      "order_index": 4,
+      "source_type": "index",
+      "source_index": 4,
+      "data_type": "text",
+      "required": false,
+      "default_value": "SEM CATEGORIA",
+      "max_length": 60,
+      "transformations": ["strip", "upper"],
+      "validation_rules": {}
+    }
+  ]
+}
