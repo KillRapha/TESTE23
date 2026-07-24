@@ -1,0 +1,41 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      ENVIRONMENT: development
+      DATABASE_URL: sqlite:////app/data/planilhaflow.db
+      AUTO_CREATE_TABLES: "true"
+      AUTO_SEED_LAYOUTS: "true"
+      APP_USERNAME: admin
+      APP_PASSWORD_HASH: $$argon2id$$v=19$$m=65536,t=3,p=4$$3HrzcIIT7Fl6uV3USefnaw$$gEMeuw750IxWX14U7jVAvtjXEVPKs85Vje4X070j7ik
+      JWT_SECRET: docker-local-change-before-production
+      CORS_ORIGINS: http://localhost:3000
+      STORAGE_BACKEND: local
+      LOCAL_STORAGE_PATH: /app/data/storage
+    ports:
+      - "8000:8000"
+    volumes:
+      - planilhaflow_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health/live')"]
+      interval: 10s
+      timeout: 4s
+      retries: 8
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_BACKEND_URL: http://localhost:8000
+    environment:
+      BACKEND_URL: http://backend:8000
+      SESSION_COOKIE_NAME: planilhaflow_session
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  planilhaflow_data:
